@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Automated Visual Regression Testing Tool">
+  <defs>
+    <linearGradient id="vBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19"/>
+      <stop offset="55%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <pattern id="vGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94a3b8" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#vBg)"/>
+  <rect width="800" height="450" fill="url(#vGrid)"/>
+
+  <circle cx="170" cy="110" r="150" fill="#2dd4bf" fill-opacity="0.1"/>
+  <circle cx="660" cy="340" r="170" fill="#818cf8" fill-opacity="0.14"/>
+
+  <!-- Left panel: Baseline -->
+  <rect x="64" y="72" width="212" height="256" rx="12" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <rect x="64" y="72" width="212" height="32" rx="12" fill="#1e293b"/>
+  <rect x="64" y="92" width="212" height="12" fill="#1e293b"/>
+  <text x="80" y="92" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="700" fill="#94a3b8">BASELINE</text>
+  <rect x="84" y="122" width="120" height="12" rx="4" fill="#475569"/>
+  <rect x="84" y="144" width="172" height="8" rx="3" fill="#334155"/>
+  <rect x="84" y="160" width="144" height="8" rx="3" fill="#334155"/>
+  <rect x="84" y="182" width="76" height="22" rx="5" fill="#14b8a6" fill-opacity="0.8"/>
+  <rect x="84" y="220" width="172" height="86" rx="8" fill="#1e293b" stroke="#334155"/>
+  <rect x="100" y="238" width="90" height="10" rx="4" fill="#475569"/>
+  <rect x="100" y="258" width="136" height="8" rx="3" fill="#334155"/>
+  <rect x="100" y="274" width="110" height="8" rx="3" fill="#334155"/>
+
+  <!-- Middle panel: Candidate -->
+  <rect x="294" y="72" width="212" height="256" rx="12" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <rect x="294" y="72" width="212" height="32" rx="12" fill="#1e293b"/>
+  <rect x="294" y="92" width="212" height="12" fill="#1e293b"/>
+  <text x="310" y="92" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="700" fill="#94a3b8">CANDIDATE</text>
+  <rect x="314" y="122" width="120" height="12" rx="4" fill="#475569"/>
+  <rect x="314" y="144" width="172" height="8" rx="3" fill="#334155"/>
+  <rect x="314" y="160" width="144" height="8" rx="3" fill="#334155"/>
+  <!-- Shifted button regression -->
+  <rect x="330" y="185" width="76" height="22" rx="5" fill="#fb7185" fill-opacity="0.75"/>
+  <rect x="314" y="220" width="172" height="86" rx="8" fill="#1e293b" stroke="#fb7185" stroke-opacity="0.6" stroke-dasharray="4 3"/>
+  <rect x="330" y="242" width="106" height="10" rx="4" fill="#64748b"/>
+  <rect x="330" y="262" width="136" height="8" rx="3" fill="#334155"/>
+  <rect x="330" y="278" width="110" height="8" rx="3" fill="#334155"/>
+
+  <!-- Right panel: Pixel Diff -->
+  <rect x="524" y="72" width="212" height="256" rx="12" fill="#111827" stroke="#2dd4bf" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="524" y="72" width="212" height="32" rx="12" fill="#134e4a" fill-opacity="0.7"/>
+  <rect x="524" y="92" width="212" height="12" fill="#134e4a" fill-opacity="0.7"/>
+  <text x="540" y="92" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="700" fill="#5eead4">PIXELMATCH DIFF</text>
+  <rect x="544" y="122" width="120" height="12" rx="4" fill="#1e293b"/>
+  <rect x="544" y="144" width="172" height="8" rx="3" fill="#1e293b"/>
+  <rect x="544" y="160" width="144" height="8" rx="3" fill="#1e293b"/>
+  <!-- Highlighted diff boxes -->
+  <rect x="542" y="180" width="100" height="29" rx="5" fill="#fb7185" fill-opacity="0.22" stroke="#fb7185" stroke-width="1.5"/>
+  <rect x="559" y="185" width="76" height="22" rx="4" fill="#fb7185" fill-opacity="0.85"/>
+  <rect x="544" y="220" width="172" height="86" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-opacity="0.8" stroke-width="1.5"/>
+  <rect x="560" y="242" width="106" height="10" rx="4" fill="#f43f5e" fill-opacity="0.85"/>
+  <rect x="560" y="262" width="136" height="8" rx="3" fill="#fb7185" fill-opacity="0.45"/>
+  <rect x="560" y="278" width="110" height="8" rx="3" fill="#fb7185" fill-opacity="0.35"/>
+
+  <!-- Bottom batch CLI bar -->
+  <rect x="64" y="354" width="672" height="52" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="86" y="385" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12.5" fill="#2dd4bf">$</text>
+  <text x="104" y="385" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12.5" fill="#e2e8f0">node audit.js --urls list.txt --report report.html</text>
+  <rect x="548" y="366" width="170" height="28" rx="14" fill="#134e4a" fill-opacity="0.7" stroke="#2dd4bf" stroke-opacity="0.45"/>
+  <text x="568" y="384" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700" fill="#5eead4">HTML Audit Ready</text>
+</svg>

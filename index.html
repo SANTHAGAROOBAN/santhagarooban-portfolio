@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Santhagarooban D — Web &amp; Automation Engineer</title>
+  <meta name="description" content="Portfolio of Santhagarooban D, a Web &amp; Automation Engineer specializing in enterprise web platforms, global localisation, Playwright visual regression testing, and Python/OpenAI automation pipelines.">
+  <meta property="og:title" content="Santhagarooban D — Web &amp; Automation Engineer">
+  <meta property="og:description" content="Managing 5,000+ enterprise web pages, global localisation pipelines, and automated visual regression testing.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#050811">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co; frame-src 'self'; object-src 'self'; base-uri 'self'; form-action 'self' https://formsubmit.co;">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" referrerpolicy="no-referrer">
+
+  <script src="js/theme-init.js"></script>
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/futuristic.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/features.css">
+  <link rel="stylesheet" href="css/os-mode.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Santhagarooban D Home">
+        <span class="brand-mark" aria-hidden="true">SD</span>
+        <span class="brand-text">Santhagarooban<span class="brand-accent">.dev</span></span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#writing" class="nav-link">Writing</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn os-toggle-btn" id="os-mode-toggle" aria-label="Switch to macOS Desktop Mode" title="Switch to Santhagarooban OS Desktop Mode">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          <span>OS Mode</span>
+        </button>
+
+        <button type="button" class="btn btn-sm btn-outline resume-link" id="resume-preview-btn" title="Preview resume PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          <span>Resume</span>
+        </button>
+
+        <button type="button" class="icon-btn kbd-trigger" id="cmd-toggle" aria-label="Open command palette" title="Command Palette (⌘K / Ctrl+K)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <span class="kbd-hint">⌘K</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="terminal-toggle" aria-label="Open interactive terminal" title="Interactive Terminal (>_)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 17 10 11 4 5"/>
+            <line x1="12" y1="19" x2="20" y2="19"/>
+          </svg>
+        </button>
+
+        <div class="accent-control">
+          <button type="button" class="icon-btn accent-toggle" id="accent-toggle" aria-label="Customize UI accent color" aria-expanded="false" aria-controls="accent-popover" title="Customize UI color">
+            <span class="accent-swatch-dot" aria-hidden="true"></span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/>
+              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
+              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>
+              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+            </svg>
+          </button>
+
+          <div class="accent-popover" id="accent-popover" role="dialog" aria-label="UI accent color picker" hidden>
+            <div class="accent-popover-bar">
+              <div class="accent-mini-dots" aria-hidden="true">
+                <span class="mini-dot mini-red"></span>
+                <span class="mini-dot mini-amber"></span>
+                <span class="mini-dot mini-green"></span>
+              </div>
+              <span class="accent-popover-title">ui.theme</span>
+              <button type="button" class="accent-reset-btn" id="accent-reset-btn" title="Reset to default Cyan">Reset</button>
+            </div>
+            <div class="accent-popover-body">
+              <p class="accent-section-label">Preset Palette</p>
+              <div class="accent-preset-grid" id="accent-preset-grid"></div>
+              <div class="accent-custom-row">
+                <label for="accent-custom-input" class="accent-custom-label">Custom Color</label>
+                <div class="accent-custom-controls">
+                  <span class="accent-hex-label" id="accent-hex-label">#22D3EE</span>
+                  <input type="color" id="accent-custom-input" class="accent-color-input" value="#22d3ee" aria-label="Choose custom accent color">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Switch color theme" title="Toggle light/dark mode">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#skills" class="mobile-nav-link">Skills</a>
+        <a href="#experience" class="mobile-nav-link">Experience</a>
+        <a href="#projects" class="mobile-nav-link">Projects</a>
+        <a href="#writing" class="mobile-nav-link">Writing</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+        <div class="mobile-drawer-tools">
+          <button type="button" class="btn btn-sm btn-outline" id="mobile-cmd-btn">⌘K Search</button>
+          <button type="button" class="btn btn-sm btn-outline" id="mobile-terminal-btn">&gt;_ Terminal</button>
+        </div>
+        <button type="button" class="btn btn-secondary" id="mobile-os-btn">Launch OS Desktop Mode</button>
+        <button type="button" class="btn btn-secondary" id="mobile-resume-preview-btn">Preview Resume PDF</button>
+        <a href="assets/Santhagarooban_D_Resume.pdf" class="btn btn-primary mobile-resume-btn" download="Santhagarooban_D_Resume.pdf">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Download Resume</span>
+        </a>
+      </div>
+    </nav>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    
+    <section class="hero section" id="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <canvas class="hero-particles" id="hero-particles"></canvas>
+        <div class="hero-grid"></div>
+        <div class="hero-scanline"></div>
+        <div class="hero-glow hero-glow-teal"></div>
+        <div class="hero-glow hero-glow-indigo"></div>
+      </div>
+
+      <div class="container hero-layout">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="hero-status">Chennai, India · Web &amp; Automation Engineer</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I’m <span class="gradient-text" id="hero-name">Santhagarooban D</span>
+          </h1>
+
+          <p class="hero-role" id="hero-role">Web &amp; Automation Engineer</p>
+
+          <p class="hero-summary" id="hero-summary">
+            I engineer, govern, and automate large-scale enterprise web platforms—delivering 5,000+ pages, multi-locale migrations (Arabic RTL, Chinese, Vietnamese, Indonesian), AI-driven translation pipelines, and Playwright visual regression tooling.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span>View Projects</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+            <a href="assets/Santhagarooban_D_Resume.pdf" class="btn btn-secondary" download="Santhagarooban_D_Resume.pdf">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Download Resume</span>
+            </a>
+            <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+          </div>
+
+          <div class="hero-highlights" id="hero-highlights" aria-label="Career highlights"></div>
+        </div>
+
+        <aside class="hero-visual reveal" aria-label="Developer profile snapshot">
+          <div class="code-card-wrap">
+            <div class="code-card">
+              <div class="code-card-header">
+                <div class="window-dots" aria-hidden="true">
+                  <span class="dot dot-red"></span>
+                  <span class="dot dot-amber"></span>
+                  <span class="dot dot-green"></span>
+                </div>
+                <span class="code-filename">profile.config.json</span>
+                <span class="code-badge">live</span>
+              </div>
+              <pre class="code-body"><code><span class="tok-punc">{</span>
+  <span class="tok-key">"engineer"</span><span class="tok-punc">:</span> <span class="tok-str">"Santhagarooban D"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"role"</span><span class="tok-punc">:</span> <span class="tok-str">"Web &amp; Automation Engineer"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"team"</span><span class="tok-punc">:</span> <span class="tok-str">"ManageEngine Webmaster"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"client"</span><span class="tok-punc">:</span> <span class="tok-str">"Zoho Corporation"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"scale"</span><span class="tok-punc">:</span> <span class="tok-str">"5,000+ enterprise pages"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"locales"</span><span class="tok-punc">:</span> <span class="tok-punc">[</span><span class="tok-str">"ar-RTL"</span><span class="tok-punc">,</span> <span class="tok-str">"zh"</span><span class="tok-punc">,</span> <span class="tok-str">"vi"</span><span class="tok-punc">,</span> <span class="tok-str">"id"</span><span class="tok-punc">],</span>
+  <span class="tok-key">"automation"</span><span class="tok-punc">:</span> <span class="tok-punc">[</span>
+    <span class="tok-str">"Playwright + pixelmatch"</span><span class="tok-punc">,</span>
+    <span class="tok-str">"Python + OpenAI API"</span><span class="tok-punc">,</span>
+    <span class="tok-str">"Bash &amp; Server Ops"</span>
+  <span class="tok-punc">],</span>
+  <span class="tok-key">"location"</span><span class="tok-punc">:</span> <span class="tok-str">"Chennai, India"</span>
+<span class="tok-punc">}</span></code></pre>
+              <div class="code-card-footer">
+                <span class="terminal-prompt" id="terminal-prompt">&gt; ready for global scale</span>
+                <span class="cursor-blink" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <div class="hud-telemetry" aria-hidden="true">
+              <div class="hud-chip">
+                <span class="hud-chip-label">SYS</span>
+                <span class="hud-chip-val">ONLINE</span>
+              </div>
+              <div class="hud-chip">
+                <span class="hud-chip-label">LOCALES</span>
+                <span class="hud-chip-val">LTR · RTL · CJK</span>
+              </div>
+              <div class="hud-chip">
+                <span class="hud-chip-label">QA</span>
+                <span class="hud-chip-val">AUTO-DIFF</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-eyebrow">01 // About Me</span>
+          <h2 class="section-title">Enterprise web craft meets pragmatic automation</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card surface-card reveal">
+            <div class="avatar-block">
+              <div class="monogram-avatar" aria-hidden="true">
+                <span>SD</span>
+              </div>
+              <div class="avatar-meta">
+                <h3 class="avatar-name">Santhagarooban D</h3>
+                <p class="avatar-sub">Web &amp; Automation Engineer</p>
+              </div>
+            </div>
+            <dl class="quick-facts" id="quick-facts"></dl>
+          </div>
+
+          <div class="about-narrative reveal" id="about-narrative"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-eyebrow">02 // Skills &amp; Stack</span>
+          <h2 class="section-title">Tools I work with every day</h2>
+          <p class="section-subtitle">
+            Bridging frontend engineering, enterprise CMS governance, automated visual QA, and server-side operations.
+          </p>
+        </div>
+
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-eyebrow">03 // Experience &amp; Education</span>
+          <h2 class="section-title">Career timeline</h2>
+        </div>
+
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-heading section-heading-row reveal">
+          <div>
+            <span class="section-eyebrow">04 // Featured Projects</span>
+            <h2 class="section-title">Selected engineering work</h2>
+            <p class="section-subtitle">
+              Real-world platforms, testing tools, and automation pipelines built for enterprise web scale.
+            </p>
+          </div>
+
+          <div class="filter-bar" id="project-filters" role="group" aria-label="Filter projects by category"></div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="writing">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-eyebrow">05 // Writing &amp; Notes</span>
+          <h2 class="section-title">Technical articles &amp; field notes</h2>
+          <p class="section-subtitle">
+            Practical lessons from enterprise migrations, DOM-safe AI localisation, and automated visual regression QA.
+          </p>
+        </div>
+
+        <div class="posts-grid" id="posts-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-eyebrow">06 // Contact</span>
+          <h2 class="section-title">Let’s build something reliable together</h2>
+          <p class="section-subtitle">
+            Open to discussing Web Engineering, Automation Tooling, CMS Architecture, or new opportunities.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <div class="surface-card contact-card">
+              <div class="contact-card-label">Email</div>
+              <div class="contact-card-row">
+                <a href="mailto:gptsub27@gmail.com" class="contact-value" id="contact-email">gptsub27@gmail.com</a>
+                <button type="button" class="btn btn-sm btn-outline copy-btn" id="copy-email-btn" aria-label="Copy email address">
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <div class="surface-card contact-card">
+              <div class="contact-card-label">Phone</div>
+              <div class="contact-card-row">
+                <a href="tel:+917604975922" class="contact-value" id="contact-phone">+91-7604975922</a>
+              </div>
+            </div>
+
+            <div class="surface-card contact-card">
+              <div class="contact-card-label">Location</div>
+              <div class="contact-card-row">
+                <span class="contact-value" id="contact-location">Chennai, INDIA</span>
+              </div>
+            </div>
+
+            <div class="social-links" id="social-links" aria-label="Social links"></div>
+          </div>
+
+          <form class="surface-card contact-form reveal" id="contact-form" novalidate>
+            
+            <div class="hp-field" aria-hidden="true">
+              <label for="form-honey">Leave this field blank</label>
+              <input type="text" id="form-honey" name="_honey" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="form-name">Full Name</label>
+                <input type="text" id="form-name" name="name" maxlength="100" placeholder="Your name" autocomplete="name" required>
+                <span class="error-text" id="error-name" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="form-email">Email Address</label>
+                <input type="email" id="form-email" name="email" maxlength="160" placeholder="you@example.com" autocomplete="email" required>
+                <span class="error-text" id="error-email" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="form-subject">Subject</label>
+              <input type="text" id="form-subject" name="subject" maxlength="160" placeholder="What would you like to discuss?" required>
+              <span class="error-text" id="error-subject" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="form-message">Message</label>
+              <textarea id="form-message" name="message" rows="5" maxlength="3000" placeholder="Tell me about your project, role, or question..." required></textarea>
+              <span class="error-text" id="error-message" role="alert"></span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="form-submit-btn">
+                <span>Send Message</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"/>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+              </button>
+              <span class="form-note" id="form-note">Opens your email client with a pre-filled draft.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark-sm" aria-hidden="true">SD</span>
+        <div>
+          <strong>Santhagarooban D</strong>
+          <p class="footer-copy">© <span id="current-year">2026</span> · Built with plain HTML, CSS &amp; vanilla JS.</p>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#writing">Writing</a>
+        <a href="assets/Santhagarooban_D_Resume.pdf" download="Santhagarooban_D_Resume.pdf">Resume</a>
+        <a href="#hero" class="back-to-top" aria-label="Back to top">
+          Top
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="content-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div class="modal-dialog" id="modal-dialog" role="document" tabindex="-1">
+      <div class="mac-titlebar">
+        <div class="mac-traffic-lights" role="group" aria-label="Window controls">
+          <button type="button" class="mac-dot mac-dot-red" id="modal-close-btn" aria-label="Close window" title="Close (Esc)">
+            <svg width="8" height="8" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="2.5" y1="2.5" x2="9.5" y2="9.5"/>
+              <line x1="9.5" y1="2.5" x2="2.5" y2="9.5"/>
+            </svg>
+          </button>
+          <span class="mac-dot mac-dot-amber" aria-hidden="true"></span>
+          <button type="button" class="mac-dot mac-dot-green" id="modal-expand-btn" aria-label="Toggle expanded window" aria-pressed="false" title="Expand / Restore">
+            <svg width="8" height="8" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="2 7 2 10 5 10"/>
+              <polyline points="10 5 10 2 7 2"/>
+            </svg>
+          </button>
+        </div>
+        <span class="mac-filename" id="modal-filename">viewer.md</span>
+        <span class="mac-badge" id="modal-badge">LIVE</span>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="cmd-modal" id="cmd-palette" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+    <div class="cmd-backdrop" data-close-cmd="true"></div>
+    <div class="cmd-dialog">
+      <div class="cmd-search-bar">
+        <svg class="cmd-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" class="cmd-input" id="cmd-input" placeholder="Search sections, projects, themes, or commands..." autocomplete="off" spellcheck="false" aria-label="Search commands">
+        <button type="button" class="kbd-hint cmd-esc" id="cmd-close-btn" aria-label="Close command palette">ESC</button>
+      </div>
+      <div class="cmd-list" id="cmd-list" role="listbox"></div>
+      <div class="cmd-footer">
+        <div class="cmd-footer-keys">
+          <span>↑↓ navigate</span>
+          <span>↵ select</span>
+          <span>esc close</span>
+        </div>
+        <span>portfolio.cmd</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal terminal-modal" id="terminal-modal" role="dialog" aria-modal="true" aria-label="Interactive portfolio terminal" hidden>
+    <div class="modal-backdrop" data-close-terminal="true"></div>
+    <div class="modal-dialog" id="terminal-dialog" role="document">
+      <div class="mac-titlebar">
+        <div class="mac-traffic-lights" role="group" aria-label="Terminal window controls">
+          <button type="button" class="mac-dot mac-dot-red" id="terminal-close-btn" aria-label="Close terminal" title="Close (Esc)">
+            <svg width="8" height="8" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="2.5" y1="2.5" x2="9.5" y2="9.5"/>
+              <line x1="9.5" y1="2.5" x2="2.5" y2="9.5"/>
+            </svg>
+          </button>
+          <span class="mac-dot mac-dot-amber" aria-hidden="true"></span>
+          <button type="button" class="mac-dot mac-dot-green" id="terminal-expand-btn" aria-label="Toggle expanded terminal" aria-pressed="false" title="Expand / Restore">
+            <svg width="8" height="8" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="2 7 2 10 5 10"/>
+              <polyline points="10 5 10 2 7 2"/>
+            </svg>
+          </button>
+        </div>
+        <span class="mac-filename">santha@portfolio ~ zsh</span>
+        <span class="mac-badge">TERMINAL</span>
+      </div>
+      <div class="terminal-quickbar" id="terminal-quickbar" aria-label="Quick commands"></div>
+      <div class="terminal-output" id="terminal-output" aria-live="polite"></div>
+      <form class="terminal-input-row" id="terminal-form" autocomplete="off">
+        <span class="term-prompt-label" aria-hidden="true">➜ ~</span>
+        <input type="text" class="terminal-input" id="terminal-input" placeholder="Type a command (try: help)" spellcheck="false" aria-label="Terminal command input">
+      </form>
+    </div>
+  </div>
+
+  <div class="os-desktop" id="os-desktop" role="application" aria-label="Santhagarooban OS Desktop Workspace" hidden></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/features.js"></script>
+  <script src="js/os-mode.js"></script>
+</body>
+</html>
