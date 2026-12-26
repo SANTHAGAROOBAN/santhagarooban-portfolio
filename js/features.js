@@ -167,7 +167,204 @@
       `;
     }
 
+    if (projectId === 'ai-translation-pipeline') {
+      return getAiDemoHtml();
+    }
+
+    if (projectId === 'language-checker') {
+      return getLanguageCheckerDemoHtml();
+    }
+
+    if (projectId === 'redirect-rule-checker') {
+      return getRedirectDemoHtml();
+    }
+
     return '';
+  }
+
+  const RR_SAMPLE_RESULTS = [
+    { status: 'pass', source: 'https://example.com/old-page.html', code: '301', dest: 'https://example.com/products/new-page.html', ms: '184 ms' },
+    { status: 'pass', source: 'https://example.com/docs/legacy-guide', code: '301', dest: 'https://example.com/help/getting-started', ms: '212 ms' },
+    { status: 'pass', source: 'https://example.com/blog/2023-release', code: '301', dest: 'https://example.com/releases/overview', ms: '196 ms' },
+    { status: 'fail', source: 'https://example.com/promo/spring-offer', code: '404', dest: 'Missing redirect rule on staging host', ms: '148 ms' }
+  ];
+
+  function getRedirectDemoHtml() {
+    return `
+      <div class="demo-box" id="rr-demo-box">
+        <div class="demo-header">
+          <span class="demo-label">Interactive Redirect Rule Demo (Sample Data)</span>
+          <div class="demo-controls" role="group" aria-label="Redirect tool views">
+            <button type="button" class="demo-toggle-btn is-active" data-rr-tab="generator">Generator</button>
+            <button type="button" class="demo-toggle-btn" data-rr-tab="checker">Checker (Run #93)</button>
+          </div>
+        </div>
+        <div id="rr-tab-generator">
+          <textarea class="rr-textarea" id="rr-input" rows="3" spellcheck="false" aria-label="Old and new URL pairs">From URL&#9;To URL
+https://example.com/old-page.html&#9;https://example.com/products/new-page.html
+https://example.com/docs/legacy-guide&#9;https://example.com/help/getting-started</textarea>
+          <div class="rr-toolbar">
+            <select class="rr-select" id="rr-type" aria-label="Rule type">
+              <option value="permanent">permanent (301)</option>
+              <option value="redirect">redirect (302)</option>
+            </select>
+            <label class="rr-check">
+              <input type="checkbox" id="rr-exact" checked>
+              <span>Exact match ($)</span>
+            </label>
+            <button type="button" class="btn btn-sm btn-primary" id="rr-gen-btn">Generate rules</button>
+            <button type="button" class="btn btn-sm btn-outline" id="rr-copy-btn">Copy</button>
+          </div>
+          <pre class="rr-output" id="rr-output"></pre>
+        </div>
+        <div id="rr-tab-checker" hidden>
+          <div class="rr-summary-bar">
+            <div class="rr-filter-group" role="group" aria-label="Filter check results">
+              <button type="button" class="demo-toggle-btn is-active" data-rr-filter="all">All (4)</button>
+              <button type="button" class="demo-toggle-btn" data-rr-filter="pass">Passed (3)</button>
+              <button type="button" class="demo-toggle-btn" data-rr-filter="fail">Failed (1)</button>
+            </div>
+            <span class="rr-host-pill">staging.example.com</span>
+          </div>
+          <div class="lc-table-wrap">
+            <table class="lc-table">
+              <thead>
+                <tr>
+                  <th>Result</th>
+                  <th>Source</th>
+                  <th>First</th>
+                  <th>Final destination</th>
+                  <th>Time</th>
+                </tr>
+              </thead>
+              <tbody id="rr-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="diff-caption">
+          <span>Python + NGINX rewrite syntax · CSV export ready</span>
+          <span>Synthetic example.com sample data</span>
+        </div>
+      </div>
+    `;
+  }
+
+  const LC_SAMPLE_ROWS = [
+    { id: 'r1', page: '/tw/product-a/', sev: 'high', type: 'wrong-language', lang: 'nl', conf: '100%', loc: 'in title' },
+    { id: 'r2', page: '/tw/product-b/', sev: 'high', type: 'foreign-script', lang: 'ru', conf: '80%', loc: 'in meta' },
+    { id: 'r3', page: '/tw/demo-form/', sev: 'high', type: 'wrong-language', lang: 'de', conf: '100%', loc: 'in alt' },
+    { id: 'r4', page: '/fr/pricing/', sev: 'medium', type: 'wrong-language', lang: 'es', conf: '88%', loc: 'in body' },
+    { id: 'r5', page: '/de/cookie-note/', sev: 'medium', type: 'wrong-language', lang: 'en', conf: '91%', loc: 'in footer' }
+  ];
+
+  function getLanguageCheckerDemoHtml() {
+    return `
+      <div class="demo-box" id="lc-demo-box">
+        <div class="demo-header">
+          <span class="demo-label">Interactive Triage Demo (Sample Data)</span>
+          <div class="demo-controls" role="group" aria-label="Filter sample issues">
+            <button type="button" class="demo-toggle-btn is-active" data-lc-filter="all">All</button>
+            <button type="button" class="demo-toggle-btn" data-lc-filter="wrong-language">wrong-language</button>
+            <button type="button" class="demo-toggle-btn" data-lc-filter="foreign-script">foreign-script</button>
+            <button type="button" class="demo-toggle-btn" id="lc-show-ignored-btn" aria-pressed="false">Show ignored (1)</button>
+          </div>
+        </div>
+        <div class="lc-table-wrap">
+          <table class="lc-table">
+            <thead>
+              <tr>
+                <th>Page</th>
+                <th>Severity</th>
+                <th>Problem</th>
+                <th>Location</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="lc-tbody"></tbody>
+          </table>
+        </div>
+        <div class="diff-caption">
+          <span id="lc-count-readout">4 active sample issues</span>
+          <span>Powered by Python + Lingua</span>
+        </div>
+      </div>
+    `;
+  }
+
+  const AI_SAMPLES = {
+    hero: {
+      label: 'Hero Card',
+      source: [
+        '<section class="me-hero">',
+        '  <h1>Unified IT Management</h1>',
+        '  <p>Monitor endpoints and automate workflows.</p>',
+        '  <a href="/trial" class="btn">Start Free Trial</a>',
+        '</section>'
+      ],
+      nodes: [
+        '[text_node #0] "Unified IT Management"',
+        '[text_node #1] "Monitor endpoints and automate workflows."',
+        '[text_node #2] "Start Free Trial"',
+        '[locked] <section class="me-hero">, <h1>, <p>, <a href="/trial" class="btn">'
+      ],
+      zh: [
+        '<section class="me-hero">',
+        '  <h1>统一 IT 运维管理</h1>',
+        '  <p>全面监控终端并自动化工作流。</p>',
+        '  <a href="/trial" class="btn">立即免费试用</a>',
+        '</section>'
+      ]
+    },
+    nav: {
+      label: 'Nav Menu',
+      source: [
+        '<nav class="top-nav">',
+        '  <a href="/products">Products</a>',
+        '  <a href="/pricing">Pricing</a>',
+        '  <a href="/docs">Documentation</a>',
+        '</nav>'
+      ],
+      nodes: [
+        '[text_node #0] "Products"',
+        '[text_node #1] "Pricing"',
+        '[text_node #2] "Documentation"',
+        '[locked] <nav class="top-nav">, href="/products", "/pricing", "/docs"'
+      ],
+      zh: [
+        '<nav class="top-nav">',
+        '  <a href="/products">产品中心</a>',
+        '  <a href="/pricing">价格方案</a>',
+        '  <a href="/docs">技术文档</a>',
+        '</nav>'
+      ]
+    }
+  };
+
+  function getAiDemoHtml() {
+    return `
+      <div class="demo-box" id="ai-demo-box">
+        <div class="demo-header">
+          <span class="demo-label">AI Translation Pipeline Demo</span>
+          <div class="demo-controls" role="group" aria-label="Choose sample HTML snippet">
+            <button type="button" class="demo-toggle-btn is-active" data-ai-sample="hero" aria-pressed="true">Hero Card</button>
+            <button type="button" class="demo-toggle-btn" data-ai-sample="nav" aria-pressed="false">Nav Menu</button>
+            <button type="button" class="demo-toggle-btn" id="ai-run-btn">Run Pipeline ▶</button>
+          </div>
+        </div>
+        <div class="ai-steps" role="group" aria-label="Pipeline stage">
+          <button type="button" class="ai-step-btn is-active" data-ai-stage="source">1. Source HTML</button>
+          <span class="ai-step-arrow" aria-hidden="true">→</span>
+          <button type="button" class="ai-step-btn" data-ai-stage="nodes">2. Parsed Nodes</button>
+          <span class="ai-step-arrow" aria-hidden="true">→</span>
+          <button type="button" class="ai-step-btn" data-ai-stage="zh">3. Localised ZH</button>
+        </div>
+        <pre class="ai-code-out" id="ai-code-out"></pre>
+        <div class="diff-caption">
+          <span id="ai-stage-caption">Step 1/3 · Original English HTML markup</span>
+          <span class="ai-integrity-ok">DOM Tags Preserved: 100%</span>
+        </div>
+      </div>
+    `;
   }
 
   function bindProjectDemo(projectId) {
@@ -248,6 +445,265 @@
         });
       });
     }
+
+    if (projectId === 'ai-translation-pipeline') {
+      const box = document.getElementById('ai-demo-box');
+      const codeOut = document.getElementById('ai-code-out');
+      const caption = document.getElementById('ai-stage-caption');
+      const runBtn = document.getElementById('ai-run-btn');
+      if (!box || !codeOut) return;
+
+      let sampleKey = 'hero';
+      let stage = 'source';
+      let runTimer = null;
+
+      const stageCaptions = {
+        source: 'Step 1/3 · Original English HTML markup',
+        nodes: 'Step 2/3 · Translatable text nodes isolated; selectors & hrefs locked',
+        zh: 'Step 3/3 · Reconstructed Chinese HTML with identical DOM structure'
+      };
+
+      const render = () => {
+        const sample = AI_SAMPLES[sampleKey];
+        codeOut.textContent = sample[stage].join('\n');
+        if (caption) caption.textContent = stageCaptions[stage];
+        box.querySelectorAll('[data-ai-stage]').forEach((b) => {
+          b.classList.toggle('is-active', b.getAttribute('data-ai-stage') === stage);
+        });
+        box.querySelectorAll('[data-ai-sample]').forEach((b) => {
+          const active = b.getAttribute('data-ai-sample') === sampleKey;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+      };
+
+      box.querySelectorAll('[data-ai-stage]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (runTimer) clearTimeout(runTimer);
+          stage = btn.getAttribute('data-ai-stage');
+          render();
+        });
+      });
+
+      box.querySelectorAll('[data-ai-sample]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (runTimer) clearTimeout(runTimer);
+          sampleKey = btn.getAttribute('data-ai-sample');
+          stage = 'source';
+          render();
+        });
+      });
+
+      if (runBtn) {
+        runBtn.addEventListener('click', () => {
+          if (runTimer) clearTimeout(runTimer);
+          stage = 'source';
+          render();
+          runTimer = setTimeout(() => {
+            stage = 'nodes';
+            render();
+            runTimer = setTimeout(() => {
+              stage = 'zh';
+              render();
+            }, 950);
+          }, 800);
+        });
+      }
+
+      render();
+    }
+
+    if (projectId === 'language-checker') {
+      const box = document.getElementById('lc-demo-box');
+      const tbody = document.getElementById('lc-tbody');
+      const readout = document.getElementById('lc-count-readout');
+      const showIgnoredBtn = document.getElementById('lc-show-ignored-btn');
+      if (!box || !tbody) return;
+
+      const app = api();
+      const esc = app ? app.escapeHtml : (s) => s;
+      const ignored = new Set(['r5']);
+      let typeFilter = 'all';
+      let showIgnored = false;
+
+      const updateIgnoredBtn = () => {
+        if (!showIgnoredBtn) return;
+        showIgnoredBtn.classList.toggle('is-active', showIgnored);
+        showIgnoredBtn.setAttribute('aria-pressed', String(showIgnored));
+        showIgnoredBtn.textContent = showIgnored
+          ? `Hide ignored (${ignored.size})`
+          : `Show ignored (${ignored.size})`;
+      };
+
+      const renderRows = () => {
+        const visible = LC_SAMPLE_ROWS.filter((r) => {
+          if (typeFilter !== 'all' && r.type !== typeFilter) return false;
+          if (!showIgnored && ignored.has(r.id)) return false;
+          return true;
+        });
+        tbody.innerHTML = visible.length
+          ? visible
+              .map((r) => {
+                const isIgn = ignored.has(r.id);
+                return `
+                  <tr class="${isIgn ? 'lc-row-ignored' : ''}">
+                    <td class="lc-page">${esc(r.page)}</td>
+                    <td><span class="lc-sev ${r.sev === 'medium' ? 'is-med' : ''}">${esc(r.sev)}</span></td>
+                    <td>${esc(r.type)} → <strong>${esc(r.lang)}</strong> (${esc(r.conf)})</td>
+                    <td>${esc(r.loc)}</td>
+                    <td><button type="button" class="lc-ignore-btn" data-lc-toggle="${esc(r.id)}">${isIgn ? 'Restore' : 'Ignore'}</button></td>
+                  </tr>`;
+              })
+              .join('')
+          : '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:16px;">No matching issues for this filter.</td></tr>';
+
+        const activeCount = LC_SAMPLE_ROWS.filter((r) => !ignored.has(r.id)).length;
+        if (readout) {
+          readout.textContent = `${activeCount} active · ${ignored.size} ignored (synthetic sample)`;
+        }
+        updateIgnoredBtn();
+
+        tbody.querySelectorAll('[data-lc-toggle]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-lc-toggle');
+            if (ignored.has(id)) ignored.delete(id);
+            else ignored.add(id);
+            renderRows();
+          });
+        });
+      };
+
+      box.querySelectorAll('[data-lc-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          typeFilter = btn.getAttribute('data-lc-filter') || 'all';
+          box.querySelectorAll('[data-lc-filter]').forEach((b) => b.classList.toggle('is-active', b === btn));
+          renderRows();
+        });
+      });
+
+      if (showIgnoredBtn) {
+        showIgnoredBtn.addEventListener('click', () => {
+          if (!showIgnored && ignored.size === 0 && app && app.showToast) {
+            app.showToast('No ignored rows yet — click Ignore on any row first.');
+          }
+          showIgnored = !showIgnored;
+          renderRows();
+        });
+      }
+
+      renderRows();
+    }
+
+    if (projectId === 'redirect-rule-checker') {
+      const box = document.getElementById('rr-demo-box');
+      const genPanel = document.getElementById('rr-tab-generator');
+      const chkPanel = document.getElementById('rr-tab-checker');
+      const inputEl = document.getElementById('rr-input');
+      const typeEl = document.getElementById('rr-type');
+      const exactEl = document.getElementById('rr-exact');
+      const genBtn = document.getElementById('rr-gen-btn');
+      const copyBtn = document.getElementById('rr-copy-btn');
+      const outEl = document.getElementById('rr-output');
+      const tbody = document.getElementById('rr-tbody');
+      if (!box || !genPanel || !chkPanel || !inputEl || !outEl || !tbody) return;
+
+      const app = api();
+      const esc = app ? app.escapeHtml : (s) => s;
+      let statusFilter = 'all';
+
+      const toPath = (raw) => {
+        const cleaned = String(raw || '').trim();
+        if (!cleaned) return '';
+        try {
+          const u = new URL(cleaned, 'https://example.com');
+          return u.pathname + (u.search || '');
+        } catch (err) {
+          return cleaned.startsWith('/') ? cleaned : `/${cleaned}`;
+        }
+      };
+
+      const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+      const generateRules = () => {
+        const mode = typeEl && typeEl.value === 'redirect' ? 'redirect' : 'permanent';
+        const exact = exactEl ? exactEl.checked : true;
+        const lines = String(inputEl.value || '').split(/\r?\n/);
+        const rules = [];
+        lines.forEach((line) => {
+          const trimmed = line.trim();
+          if (!trimmed) return;
+          const cols = trimmed.includes('\t')
+            ? trimmed.split('\t')
+            : trimmed.includes(',')
+              ? trimmed.split(',')
+              : trimmed.split(/\s{2,}/);
+          if (cols.length < 2) return;
+          const fromRaw = cols[0].trim();
+          const toRaw = cols[1].trim();
+          if (/^from\s*url$/i.test(fromRaw) && /^to\s*url$/i.test(toRaw)) return;
+          const fromPath = toPath(fromRaw);
+          const toDest = toPath(toRaw);
+          if (!fromPath || !toDest) return;
+          const pattern = `^${escapeRegex(fromPath)}${exact ? '$' : ''}`;
+          rules.push(`rewrite "${pattern}" ${toDest} ${mode};`);
+        });
+        outEl.textContent = rules.length
+          ? rules.join('\n')
+          : 'No valid From URL / To URL rows found. Separate columns with Tab or comma.';
+      };
+
+      const renderCheckRows = () => {
+        const visible = RR_SAMPLE_RESULTS.filter((r) => statusFilter === 'all' || r.status === statusFilter);
+        tbody.innerHTML = visible
+          .map((r) => {
+            const isPass = r.status === 'pass';
+            return `
+              <tr>
+                <td><span class="rr-badge ${isPass ? 'is-pass' : 'is-fail'}">${isPass ? 'PASS' : 'FAIL'}</span></td>
+                <td class="rr-url">${esc(r.source)}</td>
+                <td><span class="rr-code ${isPass ? '' : 'is-err'}">${esc(r.code)}</span></td>
+                <td class="rr-url">${esc(r.dest)}</td>
+                <td class="rr-ms">${esc(r.ms)}</td>
+              </tr>`;
+          })
+          .join('');
+      };
+
+      box.querySelectorAll('[data-rr-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-rr-tab');
+          box.querySelectorAll('[data-rr-tab]').forEach((b) => b.classList.toggle('is-active', b === btn));
+          genPanel.hidden = tab !== 'generator';
+          chkPanel.hidden = tab !== 'checker';
+        });
+      });
+
+      box.querySelectorAll('[data-rr-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          statusFilter = btn.getAttribute('data-rr-filter') || 'all';
+          box.querySelectorAll('[data-rr-filter]').forEach((b) => b.classList.toggle('is-active', b === btn));
+          renderCheckRows();
+        });
+      });
+
+      if (genBtn) genBtn.addEventListener('click', generateRules);
+      if (typeEl) typeEl.addEventListener('change', generateRules);
+      if (exactEl) exactEl.addEventListener('change', generateRules);
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const txt = outEl.textContent || '';
+          if (!txt || txt.startsWith('No valid')) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(() => {
+              if (app && app.showToast) app.showToast('NGINX rewrite rules copied.');
+            }).catch(() => {});
+          }
+        });
+      }
+
+      generateRules();
+      renderCheckRows();
+    }
   }
 
   function initCommandPalette() {
@@ -283,6 +739,11 @@
           a.click();
           app.showToast('Downloading resume PDF...');
         }},
+        { group: 'Actions', icon: '⊞', title: 'Switch to Bento Grid View', sub: 'Apple / Linear modular mosaic layout', badge: 'view', run: () => {
+          if (window.PortfolioBento && typeof window.PortfolioBento.enter === 'function') {
+            window.PortfolioBento.enter();
+          }
+        }},
         { group: 'Actions', icon: 'OS', title: 'Toggle macOS Desktop Mode', sub: 'One-click switch to Santhagarooban OS workspace', badge: 'view', run: () => {
           if (window.PortfolioOS && typeof window.PortfolioOS.toggle === 'function') {
             window.PortfolioOS.toggle();
@@ -315,7 +776,11 @@
             ? 'diff slider pixelmatch playwright qa'
             : p.id === 'manageengine-platform'
               ? 'rtl ltr arabic chinese localisation'
-              : 'ai openai translation python';
+              : p.id === 'language-checker'
+                ? 'lingua python language checker locale scan csv'
+                : p.id === 'redirect-rule-checker'
+                  ? 'nginx rewrite redirect 301 302 rule checker history compare csv sqlite'
+                  : 'ai openai translation python';
         cmds.push({
           group: 'Projects',
           icon: '◆',
@@ -351,6 +816,19 @@
           }
         });
       });
+
+      if (window.PortfolioI18n && Array.isArray(window.PortfolioI18n.languages)) {
+        window.PortfolioI18n.languages.forEach((lang) => {
+          cmds.push({
+            group: 'Language',
+            icon: lang.short.toUpperCase(),
+            title: `Language: ${lang.name}`,
+            sub: `Switch portfolio language (${lang.code}${lang.dir === 'rtl' ? ' · RTL' : ''})`,
+            badge: lang.dir === 'rtl' ? 'rtl' : 'i18n',
+            run: () => window.PortfolioI18n.setLanguage(lang.code)
+          });
+        });
+      }
 
       return cmds;
     };
@@ -497,7 +975,7 @@
     const input = document.getElementById('terminal-input');
     if (!modal || !output || !form || !input) return;
 
-    const COMMAND_NAMES = ['help', 'whoami', 'skills', 'experience', 'projects', 'writing', 'open', 'contact', 'copy', 'resume', 'theme', 'ls', 'date', 'os', 'clear', 'exit'];
+    const COMMAND_NAMES = ['help', 'whoami', 'skills', 'experience', 'projects', 'writing', 'open', 'contact', 'copy', 'resume', 'theme', 'ls', 'date', 'bento', 'os', 'clear', 'exit'];
     const history = [];
     let historyIdx = -1;
     let initialized = false;
@@ -532,7 +1010,7 @@
           appendLine('  whoami              Profile summary & current role');
           appendLine('  skills              List all skills by category');
           appendLine('  experience          Career & education timeline');
-          appendLine('  projects            List featured projects (use: open 1..3)');
+          appendLine('  projects            List featured projects (use: open 1..5)');
           appendLine('  writing             List technical notes');
           appendLine('  contact             Email, phone & location');
           appendLine('  copy                Copy email address to clipboard');
@@ -626,6 +1104,14 @@
 
         case 'date':
           appendLine(new Date().toString(), 'term-muted');
+          break;
+
+        case 'bento':
+          if (window.PortfolioBento && typeof window.PortfolioBento.enter === 'function') {
+            appendLine('Launching Bento Grid View...', 'term-ok');
+            closeTerminal();
+            window.PortfolioBento.enter();
+          }
           break;
 
         case 'os':

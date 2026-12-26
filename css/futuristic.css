@@ -376,15 +376,13 @@ h1, h2, h3, .brand, .highlight-value {
 }
 
 .hero-glow-teal {
-  background: var(--accent);
-  opacity: 0.22;
-  transition: background-color 320ms ease;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.28) 0%, transparent 66%);
+  opacity: 1;
 }
 
 .hero-glow-indigo {
-  background: var(--accent-secondary);
-  opacity: 0.20;
-  transition: background-color 320ms ease;
+  background: radial-gradient(circle, rgba(var(--accent-secondary-rgb), 0.26) 0%, transparent 66%);
+  opacity: 1;
 }
 
 .status-pill {

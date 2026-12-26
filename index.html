@@ -29,11 +29,13 @@
 
   <script src="js/theme-init.js"></script>
 
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/futuristic.css">
-  <link rel="stylesheet" href="css/animations.css">
-  <link rel="stylesheet" href="css/features.css">
-  <link rel="stylesheet" href="css/os-mode.css">
+  <link rel="stylesheet" href="css/styles.css?v=7">
+  <link rel="stylesheet" href="css/futuristic.css?v=6">
+  <link rel="stylesheet" href="css/animations.css?v=6">
+  <link rel="stylesheet" href="css/features.css?v=6">
+  <link rel="stylesheet" href="css/os-mode.css?v=6">
+  <link rel="stylesheet" href="css/extras.css?v=7">
+  <link rel="stylesheet" href="css/i18n.css?v=2">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -55,13 +57,23 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="icon-btn os-toggle-btn" id="bento-mode-toggle" aria-label="Toggle Bento Grid View" aria-pressed="false" title="Switch to Bento Grid View">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          <span>Bento</span>
+        </button>
+
         <button type="button" class="icon-btn os-toggle-btn" id="os-mode-toggle" aria-label="Switch to macOS Desktop Mode" title="Switch to Santhagarooban OS Desktop Mode">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="2" y="3" width="20" height="14" rx="2"/>
             <line x1="8" y1="21" x2="16" y2="21"/>
             <line x1="12" y1="17" x2="12" y2="21"/>
           </svg>
-          <span>OS Mode</span>
+          <span>OS</span>
         </button>
 
         <button type="button" class="btn btn-sm btn-outline resume-link" id="resume-preview-btn" title="Preview resume PDF">
@@ -125,6 +137,18 @@
           </div>
         </div>
 
+        <div class="lang-control">
+          <button type="button" class="icon-btn lang-toggle" id="lang-toggle" aria-label="Choose language" aria-expanded="false" aria-controls="lang-dropdown" title="Language">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span class="lang-code-label" id="lang-code-label">En</span>
+          </button>
+          <div class="lang-dropdown" id="lang-dropdown" role="menu" aria-label="Select language" hidden></div>
+        </div>
+
         <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Switch color theme" title="Toggle light/dark mode">
           <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5"/>
@@ -164,11 +188,15 @@
         <a href="#projects" class="mobile-nav-link">Projects</a>
         <a href="#writing" class="mobile-nav-link">Writing</a>
         <a href="#contact" class="mobile-nav-link">Contact</a>
+        <div class="mobile-lang-grid" id="mobile-lang-grid" aria-label="Choose language"></div>
         <div class="mobile-drawer-tools">
           <button type="button" class="btn btn-sm btn-outline" id="mobile-cmd-btn">⌘K Search</button>
           <button type="button" class="btn btn-sm btn-outline" id="mobile-terminal-btn">&gt;_ Terminal</button>
         </div>
-        <button type="button" class="btn btn-secondary" id="mobile-os-btn">Launch OS Desktop Mode</button>
+        <div class="mobile-drawer-tools">
+          <button type="button" class="btn btn-sm btn-outline" id="mobile-bento-btn">⊞ Bento Grid</button>
+          <button type="button" class="btn btn-sm btn-outline" id="mobile-os-btn">OS Desktop</button>
+        </div>
         <button type="button" class="btn btn-secondary" id="mobile-resume-preview-btn">Preview Resume PDF</button>
         <a href="assets/Santhagarooban_D_Resume.pdf" class="btn btn-primary mobile-resume-btn" download="Santhagarooban_D_Resume.pdf">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -439,6 +467,16 @@
               <span class="error-text" id="error-message" role="alert"></span>
             </div>
 
+            <div class="form-group verify-group">
+              <label for="form-verify-range">Quick Human Check</label>
+              <div class="slide-verify" id="form-verify-track" data-verified="false" style="--slide-pct: 0%;">
+                <div class="slide-verify-fill" aria-hidden="true"></div>
+                <span class="slide-verify-label" id="form-verify-label" aria-live="polite">Slide to verify →</span>
+                <input type="range" id="form-verify-range" class="slide-verify-input" min="0" max="100" value="0" aria-label="Slide to the right to verify you are human">
+              </div>
+              <span class="error-text" id="error-verify" role="alert"></span>
+            </div>
+
             <div class="form-actions">
               <button type="submit" class="btn btn-primary" id="form-submit-btn">
                 <span>Send Message</span>
@@ -447,7 +485,6 @@
                   <polygon points="22 2 15 22 11 13 2 9 22 2"/>
                 </svg>
               </button>
-              <span class="form-note" id="form-note">Opens your email client with a pre-filled draft.</span>
             </div>
           </form>
         </div>
@@ -461,7 +498,7 @@
         <span class="brand-mark brand-mark-sm" aria-hidden="true">SD</span>
         <div>
           <strong>Santhagarooban D</strong>
-          <p class="footer-copy">© <span id="current-year">2026</span> · Built with plain HTML, CSS &amp; vanilla JS.</p>
+          <p class="footer-copy">© <span id="current-year">2026</span> · All rights reserved.</p>
         </div>
       </div>
 
@@ -560,13 +597,17 @@
     </div>
   </div>
 
+  <section class="bento-shell" id="bento-shell" aria-label="Bento Grid Portfolio View" hidden></section>
+
   <div class="os-desktop" id="os-desktop" role="application" aria-label="Santhagarooban OS Desktop Workspace" hidden></div>
 
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="js/data.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/features.js"></script>
-  <script src="js/os-mode.js"></script>
+  <script src="js/data.js?v=4"></script>
+  <script src="js/main.js?v=6"></script>
+  <script src="js/features.js?v=5"></script>
+  <script src="js/os-mode.js?v=7"></script>
+  <script src="js/bento-and-fx.js?v=5"></script>
+  <script src="js/i18n.js?v=3"></script>
 </body>
 </html>

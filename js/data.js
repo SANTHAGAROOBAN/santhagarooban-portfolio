@@ -29,7 +29,7 @@ const PORTFOLIO_DATA = {
       { label: 'LinkedIn', url: '', icon: 'linkedin' }
     ],
 
-    formEndpoint: 'https://formsubmit.co/ajax/santhagarooban2608@gmail.com'
+    formEndpoint: 'https://formsubmit.co/ajax/3572a504f754898eca3ed4fd2542b4a4'
   },
 
   highlights: [
@@ -160,6 +160,48 @@ const PORTFOLIO_DATA = {
       ],
       techStack: ['Python', 'OpenAI API', 'HTML Parsing', 'Bash', 'SSH', 'Server-Side Operations'],
       visibilityNote: 'Internal server-side automation pipeline — happy to walk through the parsing and prompt-safety design.',
+      liveUrl: '',
+      repoUrl: ''
+    },
+    {
+      id: 'language-checker',
+      title: 'Language Checker — Multi-Locale Content QA Scanner',
+      category: 'AI & Localisation',
+      scope: 'Python · Lingua · Localisation QA',
+      cover: 'assets/projects/language-checker.svg',
+      coverAlt: 'Illustration of Language Checker scanning 717 localised pages with Python and Lingua to flag wrong-language and foreign-script content with confidence scores',
+      summary:
+        'Built a Python web app powered by the Lingua language detection library to scan localised enterprise pages and catch wrong-language or foreign-script leaks across titles, meta tags, alt text, and body content.',
+      overview:
+        'Each regional locale (English variants, Arabic, French, German, Spanish, Italian, Traditional Chinese, and more) is only allowed to contain its own language plus English. Language Checker scans entire locale trees on demand, flags unexpected languages with confidence scores, and gives teams fast filtering, ignore triage, and CSV exports.',
+      highlights: [
+        'Built a multi-locale rules dashboard covering global regions (/en/, /uk/, /au/, /in/, /za/, /ca/, /eu/, /ar/, /fr/, /de/, /es/, /it/, /tw/) with per-locale allowed-language policies.',
+        'Used Python and the Lingua library to scan hundreds of pages per locale (e.g., 717/717 pages) and flag both wrong-language and foreign-script leaks with confidence scores across title, meta, alt, and page text.',
+        'Designed a triage workflow with filters for Severity, Type, Detected language, URL substring, New only, and Show ignored, alongside one-click Ignore actions and Export CSV reports.'
+      ],
+      techStack: ['Python', 'Lingua', 'HTML5', 'CSS3', 'JavaScript', 'CSV Export'],
+      visibilityNote: 'Internal localisation QA web application — demo below uses synthetic sample rows.',
+      liveUrl: '',
+      repoUrl: ''
+    },
+    {
+      id: 'redirect-rule-checker',
+      title: 'Redirect Rule Checker — NGINX Rewrite Generator & Audit Suite',
+      category: 'Automation & QA',
+      scope: 'Python · NGINX · SQLite · CSV Export',
+      cover: 'assets/projects/redirect-rule-checker.svg',
+      coverAlt: 'Illustration of Redirect Rule Checker showing a 5/5 passing redirect audit run with 301 status badges, response times, and generated NGINX rewrite rules',
+      summary:
+        'Built a Python web application to convert spreadsheet/CSV URL pairs into exact-match NGINX rewrite rules (301/302), verify redirects across staging and production hosts, track saved run history, compare runs, and export CSV audit reports.',
+      overview:
+        'Large website migrations require generating and verifying dozens or hundreds of NGINX redirects without typos or missed chains. Redirect Rule Checker streamlines the entire lifecycle across four tabs—Generator, Checker, History, and Compare—with one-click retesting, status code and latency reporting, and failure-only exports.',
+      highlights: [
+        'Built a Generator tab that parses Excel / Google Sheets pastes (auto-ignoring extra columns like Delete Old URL), single rules, or bulk CSV files into exact-match 301 permanent or 302 redirect NGINX rewrite statements.',
+        'Engineered a Checker workflow accepting raw nginx config, pasted lists, or uploaded files with quick target-domain switching (local, staging, production), live status-code verification (e.g., 301), final-destination tracking, and response time measurement (ms).',
+        'Added persistent History & Compare views so teams can retest failures, inspect pass/fail deltas between baseline and post-deploy runs, filter by URL or reason, prune old runs, and export full or failure-only CSV reports.'
+      ],
+      techStack: ['Python', 'NGINX', 'SQLite', 'HTML5', 'CSS3', 'JavaScript', 'CSV Export'],
+      visibilityNote: 'Internal migration QA tool — interactive demo below uses synthetic example.com URLs.',
       liveUrl: '',
       repoUrl: ''
     }

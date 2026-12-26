@@ -373,7 +373,7 @@
       });
 
       window.addEventListener('resize', () => {
-        if (window.innerWidth > 1240) closeMobileMenu();
+        if (window.innerWidth > 1320) closeMobileMenu();
       });
     }
 
@@ -852,14 +852,83 @@
     });
   }
 
+  function createSlideVerify(trackEl, rangeEl, labelEl, errorEl) {
+    if (!trackEl || !rangeEl) {
+      return { isVerified: () => true, reset: () => {}, showError: () => {} };
+    }
+    let verified = false;
+    const groupEl = trackEl.closest('.form-group');
+
+    const clearErr = () => {
+      if (errorEl) errorEl.textContent = '';
+      if (groupEl) groupEl.classList.remove('is-invalid');
+    };
+
+    const setVerified = () => {
+      verified = true;
+      rangeEl.value = '100';
+      rangeEl.disabled = true;
+      trackEl.style.setProperty('--slide-pct', '100%');
+      trackEl.classList.add('is-verified');
+      trackEl.setAttribute('data-verified', 'true');
+      if (labelEl) labelEl.textContent = '✓ Verified — ready to send';
+      clearErr();
+    };
+
+    const reset = () => {
+      verified = false;
+      rangeEl.disabled = false;
+      rangeEl.value = '0';
+      trackEl.style.setProperty('--slide-pct', '0%');
+      trackEl.classList.remove('is-verified');
+      trackEl.setAttribute('data-verified', 'false');
+      if (labelEl) labelEl.textContent = 'Slide to verify →';
+      clearErr();
+    };
+
+    const showError = (msg) => {
+      if (errorEl) errorEl.textContent = msg;
+      if (groupEl) groupEl.classList.add('is-invalid');
+    };
+
+    rangeEl.addEventListener('input', () => {
+      if (verified) return;
+      const val = Number(rangeEl.value);
+      trackEl.style.setProperty('--slide-pct', `${val}%`);
+      if (val >= 95) {
+        setVerified();
+      } else {
+        clearErr();
+      }
+    });
+
+    const settle = () => {
+      if (verified) return;
+      if (Number(rangeEl.value) >= 95) {
+        setVerified();
+      } else {
+        rangeEl.value = '0';
+        trackEl.style.setProperty('--slide-pct', '0%');
+      }
+    };
+
+    rangeEl.addEventListener('change', settle);
+    rangeEl.addEventListener('pointerup', settle);
+    rangeEl.addEventListener('touchend', settle);
+
+    return { isVerified: () => verified, reset, showError };
+  }
+
   function initContactForm() {
     const form = document.getElementById('contact-form');
-    const noteEl = document.getElementById('form-note');
     if (!form) return;
 
-    if (DATA.profile.formEndpoint && noteEl) {
-      noteEl.textContent = 'Messages are sent directly to the inbox — no email app needed.';
-    }
+    const humanCheck = createSlideVerify(
+      document.getElementById('form-verify-track'),
+      document.getElementById('form-verify-range'),
+      document.getElementById('form-verify-label'),
+      document.getElementById('error-verify')
+    );
 
     const fields = {
       name: {
@@ -870,8 +939,13 @@
       email: {
         input: document.getElementById('form-email'),
         error: document.getElementById('error-email'),
-        validate: (v) =>
-          /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Please enter a valid email address.'
+        validate: (v) => {
+          const val = v.trim();
+          const ok =
+            /^[^\s@.]+(?:\.[^\s@.]+)*@[^\s@.]+(?:\.[^\s@.]+)*\.[a-zA-Z]{2,}$/.test(val) &&
+            !val.includes('..');
+          return ok ? '' : 'Please enter a valid email address.';
+        }
       },
       subject: {
         input: document.getElementById('form-subject'),
@@ -904,13 +978,27 @@
       });
     });
 
+    const clearValidation = () => {
+      Object.values(fields).forEach((field) => {
+        if (!field.input) return;
+        const group = field.input.closest('.form-group');
+        if (field.error) field.error.textContent = '';
+        if (group) group.classList.remove('is-invalid');
+        field.input.removeAttribute('aria-invalid');
+      });
+      humanCheck.reset();
+    };
+
     let lastSubmitAt = 0;
+    let isSubmitting = false;
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      if (isSubmitting) return;
 
       const honeyInput = document.getElementById('form-honey');
       if (honeyInput && honeyInput.value.trim() !== '') {
         form.reset();
+        clearValidation();
         return;
       }
 
@@ -938,10 +1026,19 @@
         return;
       }
 
+      if (!humanCheck.isVerified()) {
+        humanCheck.showError('Please slide right to verify you are human.');
+        const rangeEl = document.getElementById('form-verify-range');
+        if (rangeEl) rangeEl.focus();
+        showToast('Please complete the Slide to Verify check.');
+        return;
+      }
+
+      const safeSubject = fields.subject.input.value.replace(/[\r\n]+/g, ' ').trim();
       const payload = {
         name: fields.name.input.value.trim(),
         email: fields.email.input.value.trim(),
-        subject: fields.subject.input.value.trim(),
+        subject: safeSubject,
         message: fields.message.input.value.trim()
       };
 
@@ -949,15 +1046,19 @@
       if (endpoint && /^https:\/\//i.test(endpoint)) {
         const submitBtn = document.getElementById('form-submit-btn');
         const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+        isSubmitting = true;
         if (submitBtn) {
           submitBtn.disabled = true;
           submitBtn.textContent = 'Sending...';
         }
+        const controller = typeof AbortController === 'function' ? new AbortController() : null;
+        const timeoutId = controller ? setTimeout(() => controller.abort(), 12000) : null;
         try {
           const isFormSubmit = endpoint.includes('formsubmit.co');
           const requestBody = isFormSubmit
             ? {
                 ...payload,
+                _replyto: payload.email,
                 _subject: `Portfolio Inquiry: ${payload.subject}`,
                 _template: 'table',
                 _honey: ''
@@ -967,7 +1068,8 @@
           const response = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify(requestBody)
+            body: JSON.stringify(requestBody),
+            signal: controller ? controller.signal : undefined
           });
           const result = await response.json().catch(() => null);
           if (!response.ok || (result && (result.success === false || result.success === 'false'))) {
@@ -977,14 +1079,21 @@
           }
           lastSubmitAt = Date.now();
           form.reset();
+          clearValidation();
           showToast('Message sent! Thank you for reaching out.');
         } catch (err) {
-          showToast(
-            err && err.message && err.message !== 'Failed to fetch'
-              ? err.message
-              : 'Could not send right now. Please email directly instead.'
-          );
+          if (err && err.name === 'AbortError') {
+            showToast('Request timed out. Please try again or email directly.');
+          } else {
+            showToast(
+              err && err.message && err.message !== 'Failed to fetch'
+                ? err.message
+                : 'Could not send right now. Please email directly instead.'
+            );
+          }
         } finally {
+          if (timeoutId) clearTimeout(timeoutId);
+          isSubmitting = false;
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.innerHTML = originalBtnHtml;
@@ -1389,6 +1498,17 @@
     presets: ACCENT_PRESETS,
     escapeHtml,
     safeUrl,
+    createSlideVerify,
+    rerenderContent: () => {
+      renderProfile();
+      renderSkills();
+      renderTimeline();
+      renderProjectFilters();
+      renderProjects(true);
+      renderPosts();
+      initStaggeredDelays();
+      document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+    },
     showToast,
     openModal,
     closeModal,

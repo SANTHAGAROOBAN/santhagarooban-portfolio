@@ -88,9 +88,9 @@
       title: 'contact.sh',
       glyph: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>',
       width: 540,
-      height: 480,
+      height: 575,
       left: 240,
-      top: 40,
+      top: 28,
       defaultOpen: false,
       onDesktop: true
     }
@@ -424,9 +424,9 @@
             print('  whoami              Profile summary & current role');
             print('  skills              List all skills by category');
             print('  experience          Career & education timeline');
-            print('  projects            List projects (use: open 1..3)');
+            print('  projects            List projects (use: open 1..5)');
             print('  writing / notes     List articles (use: read 1..3)');
-            print('  open <app|1..3>     Launch OS app or project case study');
+            print('  open <app|1..5>     Launch OS app or project case study');
             print('  read <1..3|name>    Open technical article reader');
             print('  contact / copy      Show contact info or copy email');
             print('  resume              Open Resume.pdf window');
@@ -489,7 +489,7 @@
 
           case 'open': {
             if (!arg) {
-              print('Usage: open <about|projects|diff|resume|writing|contact|1..3>', 'term-err');
+              print('Usage: open <about|projects|diff|resume|writing|contact|1..5>', 'term-err');
               break;
             }
             const aliases = {
@@ -689,7 +689,15 @@
           </div>
           <div class="form-group">
             <label for="os-message">Message</label>
-            <textarea id="os-message" rows="3" maxlength="3000" placeholder="Write your message..." required style="min-height:82px;"></textarea>
+            <textarea id="os-message" rows="3" maxlength="3000" placeholder="Write your message..." required style="min-height:76px;"></textarea>
+          </div>
+          <div class="form-group verify-group">
+            <div class="slide-verify is-compact" id="os-verify-track" data-verified="false" style="--slide-pct: 0%;">
+              <div class="slide-verify-fill" aria-hidden="true"></div>
+              <span class="slide-verify-label" id="os-verify-label" aria-live="polite">Slide to verify →</span>
+              <input type="range" id="os-verify-range" class="slide-verify-input" min="0" max="100" value="0" aria-label="Slide to verify you are human">
+            </div>
+            <span class="error-text" id="os-error-verify" role="alert"></span>
           </div>
           <div class="form-actions">
             <button type="submit" class="btn btn-sm btn-primary" id="os-send-btn">Send Message</button>
@@ -702,11 +710,23 @@
       if (copyBtn) copyBtn.addEventListener('click', () => app.copyEmail());
 
       const form = bodyEl.querySelector('#os-contact-form');
+      const osHumanCheck =
+        app.createSlideVerify
+          ? app.createSlideVerify(
+              bodyEl.querySelector('#os-verify-track'),
+              bodyEl.querySelector('#os-verify-range'),
+              bodyEl.querySelector('#os-verify-label'),
+              bodyEl.querySelector('#os-error-verify')
+            )
+          : { isVerified: () => true, reset: () => {}, showError: () => {} };
+      let osSubmitting = false;
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
+        if (osSubmitting) return;
         const honey = bodyEl.querySelector('#os-form-honey');
         if (honey && honey.value.trim() !== '') {
           form.reset();
+          osHumanCheck.reset();
           return;
         }
         const now = Date.now();
@@ -716,25 +736,37 @@
         }
         const name = bodyEl.querySelector('#os-name').value.trim();
         const email = bodyEl.querySelector('#os-email').value.trim();
-        const subject = bodyEl.querySelector('#os-subject').value.trim();
+        const subject = bodyEl.querySelector('#os-subject').value.replace(/[\r\n]+/g, ' ').trim();
         const message = bodyEl.querySelector('#os-message').value.trim();
-        if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || subject.length < 3 || message.length < 10) {
+        const validEmail =
+          /^[^\s@.]+(?:\.[^\s@.]+)*@[^\s@.]+(?:\.[^\s@.]+)*\.[a-zA-Z]{2,}$/.test(email) &&
+          !email.includes('..');
+        if (name.length < 2 || !validEmail || subject.length < 3 || message.length < 10) {
           app.showToast('Please fill out all fields with valid details.');
+          return;
+        }
+        if (!osHumanCheck.isVerified()) {
+          osHumanCheck.showError('Please slide right to verify you are human.');
+          app.showToast('Please complete the Slide to Verify check.');
           return;
         }
         const endpoint = cleanUrl(d.profile.formEndpoint);
         const sendBtn = bodyEl.querySelector('#os-send-btn');
         if (endpoint && /^https:\/\//i.test(endpoint)) {
+          osSubmitting = true;
           if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = 'Sending...'; }
+          const controller = typeof AbortController === 'function' ? new AbortController() : null;
+          const timeoutId = controller ? setTimeout(() => controller.abort(), 12000) : null;
           try {
             const isFS = endpoint.includes('formsubmit.co');
             const payload = isFS
-              ? { name, email, subject, message, _subject: `Portfolio Inquiry: ${subject}`, _template: 'table', _honey: '' }
+              ? { name, email, subject, message, _replyto: email, _subject: `Portfolio Inquiry: ${subject}`, _template: 'table', _honey: '' }
               : { name, email, subject, message };
             const res = await fetch(endpoint, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-              body: JSON.stringify(payload)
+              body: JSON.stringify(payload),
+              signal: controller ? controller.signal : undefined
             });
             const json = await res.json().catch(() => null);
             if (!res.ok || (json && (json.success === false || json.success === 'false'))) {
@@ -742,10 +774,17 @@
             }
             lastSubmitAt = Date.now();
             form.reset();
+            osHumanCheck.reset();
             app.showToast('Message sent! Thank you for reaching out.');
           } catch (err) {
-            app.showToast(err && err.message ? err.message : 'Could not send right now.');
+            if (err && err.name === 'AbortError') {
+              app.showToast('Request timed out. Please try again or email directly.');
+            } else {
+              app.showToast(err && err.message ? err.message : 'Could not send right now.');
+            }
           } finally {
+            if (timeoutId) clearTimeout(timeoutId);
+            osSubmitting = false;
             if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = 'Send Message'; }
           }
         }
@@ -936,10 +975,112 @@
       });
     }
 
+    initContextMenu();
     built = true;
   }
 
+  function resetWindowLayout() {
+    if (!stageEl) return;
+    APPS.forEach((def) => {
+      const win = stageEl.querySelector(`.os-window[data-app="${def.id}"]`);
+      if (!win) return;
+      win.classList.remove('is-maximized');
+      const maxLeft = Math.max(16, (stageEl.clientWidth || window.innerWidth) - def.width - 110);
+      const maxTop = Math.max(16, (stageEl.clientHeight || window.innerHeight - 32) - def.height - 96);
+      win.style.width = `${Math.min(def.width, (stageEl.clientWidth || window.innerWidth) - 40)}px`;
+      win.style.height = `${Math.min(def.height, (stageEl.clientHeight || window.innerHeight - 32) - 104)}px`;
+      win.style.left = `${Math.min(def.left, maxLeft)}px`;
+      win.style.top = `${Math.min(def.top, maxTop)}px`;
+      if (!def.defaultOpen) {
+        closeAppWindow(def.id);
+      }
+    });
+    if (isMobileOS()) {
+      openApp('about');
+    } else {
+      openApp('diff');
+      openApp('terminal');
+      openApp('about');
+    }
+    const app = api();
+    if (app) app.showToast('Window layout reset.');
+  }
+
+  function initContextMenu() {
+    if (!rootEl || !stageEl) return;
+    const menu = document.createElement('div');
+    menu.className = 'os-ctx-menu';
+    menu.id = 'os-ctx-menu';
+    menu.setAttribute('role', 'menu');
+    menu.hidden = true;
+    menu.innerHTML = `
+      <button type="button" class="os-ctx-item" role="menuitem" data-ctx="terminal"><span>Open Terminal</span><span class="os-ctx-hint">&gt;_</span></button>
+      <button type="button" class="os-ctx-item" role="menuitem" data-ctx="projects"><span>Open Projects</span><span class="os-ctx-hint">4</span></button>
+      <button type="button" class="os-ctx-item" role="menuitem" data-ctx="resume"><span>Preview Resume</span><span class="os-ctx-hint">PDF</span></button>
+      <div class="os-ctx-sep" role="separator"></div>
+      <button type="button" class="os-ctx-item" role="menuitem" data-ctx="color"><span>Change Accent Color</span><span class="os-ctx-hint">●</span></button>
+      <button type="button" class="os-ctx-item" role="menuitem" data-ctx="theme"><span>Toggle Light / Dark</span><span class="os-ctx-hint">◐</span></button>
+      <button type="button" class="os-ctx-item" role="menuitem" data-ctx="reset"><span>Reset Window Layout</span><span class="os-ctx-hint">↺</span></button>
+      <div class="os-ctx-sep" role="separator"></div>
+      <button type="button" class="os-ctx-item" role="menuitem" data-ctx="bento"><span>Switch to Bento Grid</span><span class="os-ctx-hint">⊞</span></button>
+      <button type="button" class="os-ctx-item" role="menuitem" data-ctx="web"><span>Switch to Web View</span><span class="os-ctx-hint">↗</span></button>
+    `;
+    rootEl.appendChild(menu);
+
+    const hide = () => { menu.hidden = true; };
+
+    stageEl.addEventListener('contextmenu', (event) => {
+      if (event.target.closest('.os-window, .os-dock-wrap, .os-desktop-icons, .os-menubar')) return;
+      event.preventDefault();
+      menu.hidden = false;
+      const mw = menu.offsetWidth || 220;
+      const mh = menu.offsetHeight || 280;
+      const x = Math.min(window.innerWidth - mw - 10, Math.max(10, event.clientX));
+      const y = Math.min(window.innerHeight - mh - 10, Math.max(40, event.clientY));
+      menu.style.left = `${x}px`;
+      menu.style.top = `${y}px`;
+    });
+
+    let ctxPresetIdx = 0;
+    menu.querySelectorAll('[data-ctx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const action = btn.getAttribute('data-ctx');
+        const app = api();
+        hide();
+        if (action === 'terminal') openApp('terminal');
+        else if (action === 'projects') openApp('projects');
+        else if (action === 'resume') openApp('resume');
+        else if (action === 'reset') resetWindowLayout();
+        else if (action === 'web') exitOSMode();
+        else if (action === 'bento') {
+          exitOSMode(true);
+          if (window.PortfolioBento && typeof window.PortfolioBento.enter === 'function') {
+            window.PortfolioBento.enter();
+          }
+        } else if (action === 'theme' && app) {
+          const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          app.applyTheme(next);
+        } else if (action === 'color' && app && app.presets) {
+          ctxPresetIdx = (ctxPresetIdx + 1) % app.presets.length;
+          const preset = app.presets[ctxPresetIdx];
+          app.applyAccent({ mode: 'preset', value: preset.id });
+          app.showToast(`UI color switched to ${preset.label}.`);
+        }
+      });
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!menu.hidden && !menu.contains(event.target)) hide();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !menu.hidden) hide();
+    });
+  }
+
   function enterOSMode(persist) {
+    if (window.PortfolioBento && typeof window.PortfolioBento.exitSilent === 'function') {
+      window.PortfolioBento.exitSilent();
+    }
     buildDesktop();
     if (!rootEl) return;
     rootEl.hidden = false;
@@ -962,31 +1103,29 @@
       }
     }
 
-    if (persist !== false) {
-      try {
-        localStorage.setItem('sd-view-mode', 'os');
-      } catch (err) {}
-    }
     const app = api();
     if (app && persist !== false) {
       app.showToast('Switched to Santhagarooban OS Desktop Mode.');
     }
   }
 
-  function exitOSMode() {
+  function exitOSMode(silent) {
     if (!rootEl) return;
     closeAppWindow('resume');
+    const ctxMenu = rootEl.querySelector('#os-ctx-menu');
+    if (ctxMenu) ctxMenu.hidden = true;
     rootEl.hidden = true;
+    const heroEl = document.getElementById('hero');
+    if (heroEl) heroEl.classList.add('is-settled');
     document.body.classList.remove('os-mode-active');
     if (clockTimer) {
       clearInterval(clockTimer);
       clockTimer = null;
     }
-    try {
-      localStorage.setItem('sd-view-mode', 'web');
-    } catch (err) {}
-    const app = api();
-    if (app) app.showToast('Switched back to Classic Web View.');
+    if (!silent) {
+      const app = api();
+      if (app) app.showToast('Switched back to Classic Web View.');
+    }
   }
 
   function toggleOSMode() {
@@ -999,9 +1138,22 @@
 
   window.PortfolioOS = {
     enter: () => enterOSMode(true),
-    exit: exitOSMode,
+    exit: () => exitOSMode(false),
+    exitSilent: () => exitOSMode(true),
     toggle: toggleOSMode,
-    openApp
+    openApp,
+    resetLayout: resetWindowLayout,
+    refresh: () => {
+      if (!built || !stageEl) return;
+      APPS.forEach((def) => {
+        if (def.id === 'terminal') return;
+        const win = stageEl.querySelector(`.os-window[data-app="${def.id}"]`);
+        if (win && !win.hidden) {
+          const bodyEl = win.querySelector('.os-win-body');
+          if (bodyEl) mountAppContent(def.id, bodyEl);
+        }
+      });
+    }
   };
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -1024,11 +1176,5 @@
         enterOSMode(true);
       });
     }
-
-    try {
-      if (localStorage.getItem('sd-view-mode') === 'os') {
-        enterOSMode(false);
-      }
-    } catch (err) {}
   });
 })();
