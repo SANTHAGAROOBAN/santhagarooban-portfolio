@@ -3,7 +3,7 @@ const PORTFOLIO_DATA = {
     name: 'Santhagarooban D',
     role: 'Web & Automation Engineer',
     location: 'Chennai, INDIA',
-    email: 'gptsub27@gmail.com',
+    email: 'santhagarooban2608@gmail.com',
     phone: '+91-7604975922',
     phoneHref: '+917604975922',
     experienceLabel: '2+ Years',
@@ -29,7 +29,7 @@ const PORTFOLIO_DATA = {
       { label: 'LinkedIn', url: '', icon: 'linkedin' }
     ],
 
-    formEndpoint: 'https://formsubmit.co/ajax/5fb5a8ca1e6180d67ebd24e50d8ac23b'
+    formEndpoint: 'https://formsubmit.co/ajax/santhagarooban2608@gmail.com'
   },
 
   highlights: [
